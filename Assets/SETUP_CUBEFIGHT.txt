@@ -1,0 +1,93 @@
+================================================================================
+CUBEFIGHT - GUIA DE CONFIGURACAO NO UNITY (faculdade)
+================================================================================
+
+MODO RAPIDO (recomendado)
+-------------------------
+No menu superior do Unity, execute NA ORDEM:
+
+  1. CubeFight > 1 - Gerar Prefabs (Jogador e Inimigo)
+  2. CubeFight > 3 - Configurar Cena MainMenu
+  3. CubeFight > 2 - Configurar Cena GameArena
+  4. CubeFight > 4 - Adicionar cenas ao Build
+
+Salve as cenas (Ctrl+S). Abra MainMenu e aperte Play.
+
+PASSO 1 - CENAS (manual, se preferir)
+----------------
+1. Cenas em Assets/Scenes/MainMenu.unity e GameArena.unity
+2. Menu: CubeFight > 4 - Adicionar cenas ao Build
+
+PASSO 2 - PREFAB DO JOGADOR (Assets/Prefabs/PlayerCube.prefab)
+--------------------------------------------------------------
+GameObject "PlayerCube":
+  - Sprite Renderer (Sprite = Square/Knob do Unity 2D, cor branca)
+  - Box Collider 2D
+  - Rigidbody 2D (Body Type = Dynamic, Gravity Scale = 0, Freeze Rotation Z)
+  - PlayerController
+  - PlayerHealth
+  - PlayerAttack
+  - PlayerVisual
+  - PlayerIdentity
+  - Filho vazio "AttackPoint" na frente do cubo (Y +0.5)
+  - PlayerAttack > Attack Point = AttackPoint
+
+PASSO 3 - PREFAB DO INIMIGO (Assets/Prefabs/EnemyCube.prefab)
+--------------------------------------------------------------
+Igual ao jogador, mas com:
+  - EnemyHealth
+  - EnemyController
+  - EnemyVisual
+  (sem PlayerController)
+
+PASSO 4 - CENA MAIN MENU
+------------------------
+Hierarchy:
+  - SceneLoader (SceneLoader + Canvas filho com Image preta, CanvasGroup alpha 0)
+  - Canvas
+      - MainMenuUI
+      - Painel Principal (botoes ligados ao MainMenuUI):
+          * Singleplayer -> PlaySingleplayer()
+          * Local 2 Jogadores -> PlayLocalMultiplayer()
+          * Sobrevivencia -> PlaySurvival()
+          * Personalizar Cores -> ShowCustomize()
+          * Sair -> QuitGame()
+      - Painel Personalizar (ColorPickerUI):
+          * Preview P1 / P2 (Images)
+          * Botao trocar cor P1 -> NextPlayer1Color()
+          * Botao trocar cor P2 -> NextPlayer2Color()
+          * Voltar -> SaveAndBack() + MainMenuUI.ShowMain()
+
+PASSO 5 - CENA GAME ARENA
+-------------------------
+  - Main Camera (Orthographic, Size ~6)
+  - GameManager (arraste Player Prefab, spawns, WaveSpawner, HUD, Result)
+  - MatchManager
+  - ScoreManager
+  - PauseManager (+ PauseMenuUI no Canvas)
+  - WaveSpawner (Enemy Prefab + 4 SpawnPoints vazios nos cantos)
+  - ArenaBounds
+  - Player1Spawn / Player2Spawn (Transforms)
+  - Canvas:
+      - GameHUD (score, vida P1/P2, onda)
+      - CountdownUI (painel central, Text grande)
+      - PauseMenu (Resume, Menu)
+      - ResultScreen (painel Vitoria e Derrota)
+  - Chao/paredes com BoxCollider2D (opcional)
+
+PASSO 6 - CAMADAS (opcional)
+----------------------------
+Edit > Project Settings > Tags and Layers
+Crie layer "Player" e "Enemy" se quiser filtrar ataques.
+
+PASSO 7 - TESTAR
+----------------
+Play no MainMenu. Escolha um modo. Countdown de 4 segundos. Jogue!
+
+CONTROLES
+---------
+Jogador 1: WASD mover | Espaco atacar
+Jogador 2: Setas mover | Enter atacar
+Pause: Escape
+
+================================================================================

@@ -1,0 +1,70 @@
+================================================================================
+CUBEFIGHT 1.0 - PROJETO PRONTO PARA ENTREGA
+================================================================================
+
+DISCIPLINA / APRESENTACAO
+-------------------------
+Jogo 2D de combate entre cubos, desenvolvido em Unity.
+Ideal para demonstrar: menus, IA simples, multiplayer local, ondas e UI.
+
+COMO RODAR
+----------
+1. Unity Hub > Abrir projeto "CubeFight 1.0"
+2. Cena: Assets/Scenes/MainMenu.unity
+3. Botao Play
+
+MODOS DE JOGO
+-------------
+1. Singleplayer vs IA
+2. 2 Jogadores (mesmo teclado)
+3. Sobrevivencia (ondas infinitas + recorde de score)
+
+CONTROLES
+---------
+Jogador 1 .......... A/D (mover) | W (pular) | Espaco (atirar bolinha)
+Jogador 2 .......... Setas esq/dir | Seta cima (pular) | Enter (atirar)
+Pause .............. Escape
+
+REGRAS
+------
+- Cada jogador tem 3 pontos de vida
+- Countdown de 4 segundos antes da partida
+- Ataque corpo a corpo (area ao redor do cubo)
+- Sobrevivencia: score por inimigo morto e por onda
+
+ESTRUTURA TECNICA (para o relatorio)
+------------------------------------
+Assets/Scripts/
+  Core/       Sessao, constantes, carregamento de cenas
+  Player/     Movimento, vida, ataque
+  AI/         IA do oponente
+  Enemies/    Inimigos das ondas
+  Managers/   Logica do jogo
+  UI/         Menus e HUD
+  Combat/     Interface de dano
+
+PERSONALIZACAO
+--------------
+Menu > Personalizar Cores (salva automaticamente)
+
+BUILD PARA ENTREGAR EXE
+-----------------------
+File > Build Settings
+  - MainMenu (indice 0)
+  - GameArena (indice 1)
+Platform: Windows
+Botao Build
+
+RECONFIGURAR CENAS (se precisar)
+--------------------------------
+Menu Unity: CubeFight > Resetar e configurar tudo de novo
+
+CHECKLIST ANTES DE APRESENTAR
+-----------------------------
+[ ] Testou os 3 modos
+[ ] Pause funciona (Esc)
+[ ] Tela de vitoria/derrota aparece
+[ ] Cores personalizadas salvam
+[ ] Sobrevivencia mostra score e recorde
+
+================================================================================
